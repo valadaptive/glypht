@@ -150,6 +150,7 @@ const compressWoff2 = async(ttf: Uint8Array, quality: number) => {
         const maxCompressedSize = woff2._max_woff2_compressed_size(dataPtr, ttf.byteLength);
         const outPtr = woff2.malloc(maxCompressedSize);
         try {
+            woff2.HEAPU8.fill(0, outPtr, outPtr + maxCompressedSize);
             return woff2.withStack(() => {
                 const resultLengthPtr = woff2.stackAlloc(4);
                 woff2.writeUint32(resultLengthPtr, maxCompressedSize);
