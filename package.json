@@ -36,5 +36,9 @@
         "typescript-eslint": "^8.38.0",
         "vite-node": "^5.2.0",
         "vitest": "^4.0.16"
+    },
+    "allowScripts": {
+        "@parcel/watcher@2.6.0": true,
+        "esbuild@0.28.1": true
     }
 }
