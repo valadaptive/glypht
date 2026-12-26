@@ -10,6 +10,7 @@ import {
     type StyleValues,
     type SubsetAxisInfo,
     type SubsetName,
+    type SubsetSettings,
     type SubsettedFont,
     type WoffCompressionContext,
 } from '@glypht/core';
@@ -267,7 +268,7 @@ type InstancedSubsetAxisSetting = Exclude<MultiSubsetAxis, {type: 'multiple'}>;
  *
  * @group Settings
  */
-type InstanceSubsetSettings = {
+type InstanceSubsetSettings = TableSettings & {
     /** All instanced axis values, including weight, width, italic, and slant. */
     axisValues: InstancedSubsetAxisSetting[];
     /** Which features are enabled or disabled. */
@@ -482,12 +483,14 @@ export type CharacterSetSettings = {
     name?: string;
 };
 
+type TableSettings = Pick<SubsetSettings, 'dropTables' | 'passthroughTables' | 'retainNotdefOutline'>;
+
 /**
  * Settings for subsetting (or not subsetting) a font family.
  *
  * @group Settings
  */
-export type FamilySubsetSettings = {
+export type FamilySubsetSettings = TableSettings & {
     enableSubsetting: true;
     /**
      * Settings for style values: weight, width, and italic/slant.
@@ -620,6 +623,9 @@ const instanceSubsetSettings = (family: FamilySettings): {
                     settings: {
                         axisValues,
                         features: family.features ?? {},
+                        dropTables: family.dropTables,
+                        passthroughTables: family.passthroughTables,
+                        retainNotdefOutline: family.retainNotdefOutline,
                         unicodeRanges,
                         // We only need to name/number fonts by character set if we're exporting more than one character
                         // set
