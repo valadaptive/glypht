@@ -268,26 +268,9 @@ type InstancedSubsetAxisSetting = Exclude<MultiSubsetAxis, {type: 'multiple'}>;
  *
  * @group Settings
  */
-type InstanceSubsetSettings = TableSettings & {
-    /** All instanced axis values, including weight, width, italic, and slant. */
-    axisValues: InstancedSubsetAxisSetting[];
-    /** Which features are enabled or disabled. */
-    features: Partial<Record<string, boolean>>;
-    /** Output character sets and ranges to include. */
-    unicodeRanges: 'all' | {
-        named: SubsetName[];
-        custom: (readonly [number, number] | number)[];
-    };
-    /**
-     * Used in naming the font files. When instancing a font into multiple character sets, each one is named or
-     * numbered.
-     */
+type InstanceSubsetSettings = SubsetSettings & {
+    /** Used to name files when instancing a font into multiple character sets. */
     charsetNameOrIndex: string | number | null;
-    /**
-     * True if we should preprocess this font before subsetting it. This speeds up the subsetting operation if it's done
-     * multiple times, e.g. when instancing fonts.
-     */
-    preprocess: boolean;
 };
 
 /**
@@ -483,14 +466,12 @@ export type CharacterSetSettings = {
     name?: string;
 };
 
-type TableSettings = Pick<SubsetSettings, 'dropTables' | 'passthroughTables' | 'retainNotdefOutline'>;
-
 /**
  * Settings for subsetting (or not subsetting) a font family.
  *
  * @group Settings
  */
-export type FamilySubsetSettings = TableSettings & {
+export type FamilySubsetSettings = {
     enableSubsetting: true;
     /**
      * Settings for style values: weight, width, and italic/slant.
@@ -504,7 +485,10 @@ export type FamilySubsetSettings = TableSettings & {
      * Feature tags to explicitly include or exclude. If not specified here, features will be included or excluded based
      * on what HarfBuzz thinks.
      */
-    features?: Partial<Record<string, boolean>>;
+    features?: SubsetSettings['features'];
+    dropTables?: SubsetSettings['dropTables'];
+    passthroughTables?: SubsetSettings['passthroughTables'];
+    retainNotdefOutline?: SubsetSettings['retainNotdefOutline'];
     /**
      * Include these character sets. If multiple are provided, the font(s) will be instanced into multiple files, each
      * containing one of the character sets. If `"all"` is passed, all characters from the input font(s) will be
