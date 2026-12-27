@@ -2,6 +2,7 @@
 #include <cstddef>
 #include <cstring>
 #include <cstdint>
+#include <cstdlib>
 
 #include "woff2/decode.h"
 #include "woff2/encode.h"

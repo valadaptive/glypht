@@ -1,7 +1,10 @@
 // TypeScript bindings for emscripten-generated code.  Automatically generated at compile time.
 declare var RuntimeExports: {
-    /** @param {string=} sig */
-    addFunction: (func: any, sig?: string | undefined) => any;
+    addFunction: any;
+    /** @type {any} */
+    wasmMemory: any;
+    /** @type {any} */
+    wasmExports: any;
     stackAlloc: (sz: any) => any;
     stackRestore: (val: any) => any;
     stackSave: () => any;
@@ -41,6 +44,7 @@ interface WasmModule {
   _hb_face_reference_blob(_0: number): number;
   _hb_face_collect_unicodes(_0: number, _1: number): void;
   _hb_font_create(_0: number): number;
+  _hb_ot_var_get_axis_count(_0: number): number;
   _hb_font_destroy(_0: number): void;
   _hb_ot_var_named_instance_get_design_coords(_0: number, _1: number, _2: number, _3: number): number;
   _hb_ot_layout_table_get_feature_tags(_0: number, _1: number, _2: number, _3: number, _4: number): number;
@@ -50,7 +54,6 @@ interface WasmModule {
   _hb_ot_name_get_utf8(_0: number, _1: number, _2: number, _3: number, _4: number): number;
   _hb_set_create(): number;
   _hb_set_destroy(_0: number): void;
-  _hb_ot_var_get_axis_count(_0: number): number;
   _hb_ot_var_get_axis_infos(_0: number, _1: number, _2: number, _3: number): number;
   _hb_ot_var_get_named_instance_count(_0: number): number;
   _hb_ot_var_named_instance_get_subfamily_name_id(_0: number, _1: number): number;

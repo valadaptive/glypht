@@ -1,7 +1,10 @@
 // TypeScript bindings for emscripten-generated code.  Automatically generated at compile time.
 declare var RuntimeExports: {
-    /** @param {string=} sig */
-    addFunction: (func: any, sig?: string | undefined) => any;
+    addFunction: any;
+    /** @type {any} */
+    wasmMemory: any;
+    /** @type {any} */
+    wasmExports: any;
     stackAlloc: (sz: any) => any;
     stackRestore: (val: any) => any;
     stackSave: () => any;
