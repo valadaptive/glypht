@@ -321,6 +321,10 @@ export type SubsetSettings = {
      * Instead of subsetting tables with these tags, drop them completely.
      */
     dropTables?: string[];
+    /** Copy tables unchanged and retain glyph IDs. Explicit dropTables entries take precedence. */
+    passthroughTables?: string[];
+    /** Keep the .notdef glyph's outline. */
+    retainNotdefOutline?: boolean;
     /**
      * Unicode character ranges to include in the subsetted font. You can choose to include all characters in the
      * original font, or select specific named character sets and custom ranges.

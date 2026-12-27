@@ -2,6 +2,7 @@ import createHarfbuzz, {
     type MainModule,
     type HbBlob,
     type HbSet,
+    SubsetFlags,
     SubsetSets,
     OtNameId,
     tagName,
@@ -611,9 +612,22 @@ export class Font {
                 }
             }
 
-            if (settings.dropTables) {
+            if (settings.passthroughTables?.length || settings.retainNotdefOutline) {
+                let flags = hb._hb_subset_input_get_flags(subsetInput);
+                if (settings.retainNotdefOutline) flags |= SubsetFlags.NOTDEF_OUTLINE;
+                if (settings.passthroughTables?.length) flags |= SubsetFlags.RETAIN_GIDS;
+                hb._hb_subset_input_set_flags(subsetInput, flags);
+            }
+
+            if (settings.dropTables || settings.passthroughTables) {
                 const dropTablesSet = new hb.HbSet(hb._hb_subset_input_set(subsetInput, SubsetSets.DROP_TABLE_TAG));
-                for (const tableTag of settings.dropTables) {
+                const passthrough = new hb.HbSet(hb._hb_subset_input_set(subsetInput, SubsetSets.NO_SUBSET_TABLE_TAG));
+                for (const tableTag of settings.passthroughTables ?? []) {
+                    const tag = hbTag(tableTag);
+                    dropTablesSet.del(tag); // HarfBuzz drops some tables (e.g. SVG) by default.
+                    passthrough.add(tag);
+                }
+                for (const tableTag of settings.dropTables ?? []) {
                     dropTablesSet.add(hbTag(tableTag));
                 }
             }

@@ -258,6 +258,11 @@ export const enum OtNameId {
     INVALID = 0xFFFF,
 }
 
+export const enum SubsetFlags {
+    RETAIN_GIDS = 0x00000002,
+    NOTDEF_OUTLINE = 0x00000040,
+}
+
 export const enum SubsetSets {
     GLYPH_INDEX = 0,
     UNICODE = 1,
