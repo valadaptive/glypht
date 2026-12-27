@@ -615,6 +615,7 @@ export class Font {
             if (settings.passthroughTables?.length || settings.retainNotdefOutline) {
                 let flags = hb._hb_subset_input_get_flags(subsetInput);
                 if (settings.retainNotdefOutline) flags |= SubsetFlags.NOTDEF_OUTLINE;
+                // TODO: shouldn't harfbuzz set this for us?
                 if (settings.passthroughTables?.length) flags |= SubsetFlags.RETAIN_GIDS;
                 hb._hb_subset_input_set_flags(subsetInput, flags);
             }
